@@ -1,0 +1,4 @@
+# Drop future brand logo assets here:
+#   - noor-logo-light.svg  (for light ground #F6F5F0)
+#   - noor-logo-dark.svg   (for dark ground #0B0E11)
+# Then enable in src/config/brand.ts or via NEXT_PUBLIC_BRAND_LOGO_LIGHT / NEXT_PUBLIC_BRAND_LOGO_DARK env vars.
