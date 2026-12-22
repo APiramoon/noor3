@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "fs";
+import path from "path";
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -76,11 +78,15 @@ export default async function RootLayout({
 }>) {
   const locale = await detectLocale();
   const dir = getDirection(locale);
+  const iranSansCssPath = path.join(process.cwd(), "public", "fonts", "iransansx", "iransansx.css");
+  const iranSansCss =
+    locale === "fa" && existsSync(iranSansCssPath) ? readFileSync(iranSansCssPath, "utf8") : null;
 
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: zeroFlashScript }} />
+        {iranSansCss && <style dangerouslySetInnerHTML={{ __html: iranSansCss }} />}
       </head>
       <body className="bg-ground text-ink min-h-screen antialiased">
         <ThemeProvider>{children}</ThemeProvider>

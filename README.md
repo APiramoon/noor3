@@ -9,7 +9,7 @@ Inspired by the section cadence and authority of utility solar EPC portals, rebu
 - **Default Locale**: Persian (`fa`, `dir="rtl"`) at `/`. Explicit routes `/fa` and `/en` are also supported; locale preference persists via both the `noor_locale` cookie and `localStorage`. `src/middleware.ts` sets `x-noor-locale` on incoming requests so the initial SSR HTML arrives with the correct `lang` and `dir` attributes.
 - **Theme System**: Light (`#F6F5F0` warm architectural alabaster) and Dark (`#0B0E11` basalt obsidian) managed by `next-themes` (`attribute="data-theme"`), honoring OS preference with a zero-flash inline `<head>` script and explicit header toggle.
 - **Self-Hosted Typography (Zero External Font CDN)**:
-  - Persian (`fa`, RTL): `@fontsource/ibm-plex-sans-arabic` paired with `@fontsource/noto-naskh-arabic` for editorial pull-quotes.
+  - Persian (`fa`, RTL): Prioritizes **IRANSansX** (`"IRANSansX", "IRANSansXFaNum"`) with self-hosted `@fontsource/ibm-plex-sans-arabic` and `@fontsource/noto-naskh-arabic` as open-source fallbacks. IRANSansX is a commercial typeface (FontIran) and is **not** bundled without a license; see [Enabling Licensed IRANSansX](#enabling-licensed-iransansx) below.
   - English (`en`, LTR): `@fontsource/ibm-plex-sans` paired with `@fontsource/jetbrains-mono` for project codes, MWp tags, tolerances, and coordinates.
   - All numeric telemetry and engineering specifications use `tabular-nums`.
 - **Single Accent System**: Solar Amber (`#D97706` light / `#F59E0B` dark) reserved for primary CTAs, active filters, schematic focal paths, and telemetry indicators.
@@ -32,6 +32,23 @@ NEXT_PUBLIC_BRAND_LOGO_DARK=/images/noor-logo-dark.svg
 ```
 
 Until those values are provided, `BrandLogo` renders a minimal geometric sun-aperture mark and bilingual wordmark lockup.
+
+## Enabling Licensed IRANSansX
+
+Because **IRANSansX** is a proprietary FontIran typeface, licensed font files are not committed to this repository. The CSS stack (`--font-fa` / `--font-fa-quote`) already prioritizes `"IRANSansX"`, and `src/app/layout.tsx` auto-loads `/fonts/iransansx/iransansx.css` when present (avoiding 404s until you add your files).
+
+1. Place your licensed WOFF2 files in `public/fonts/iransansx/`:
+   - `IRANSansX-Regular.woff2` (400)
+   - `IRANSansX-Medium.woff2` (500)
+   - `IRANSansX-DemiBold.woff2` (600)
+   - `IRANSansX-Bold.woff2` (700)
+2. Copy the stylesheet template:
+
+```bash
+cp public/fonts/iransansx/iransansx.css.example public/fonts/iransansx/iransansx.css
+```
+
+Rebuild/restart the server (or mount `public/fonts/iransansx` into the container) to serve IRANSansX immediately with zero source changes.
 
 ## Local Development
 

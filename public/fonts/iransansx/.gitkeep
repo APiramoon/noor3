@@ -1,0 +1,14 @@
+# Licensed IRANSansX Drop-In Directory
+# ------------------------------------
+# Place your legally licensed IRANSansX WOFF2 font files from FontIran here:
+#   - IRANSansX-Regular.woff2   (weight 400)
+#   - IRANSansX-Medium.woff2    (weight 500)
+#   - IRANSansX-DemiBold.woff2  (weight 600)
+#   - IRANSansX-Bold.woff2      (weight 700)
+#
+# Then activate by copying the stylesheet template:
+#   cp public/fonts/iransansx/iransansx.css.example public/fonts/iransansx/iransansx.css
+#
+# (If using the FaNum variant files, rename them to match or update the src URLs in iransansx.css.)
+# src/app/layout.tsx automatically detects public/fonts/iransansx/iransansx.css at runtime
+# and includes it with zero code changes and zero 404s while absent.

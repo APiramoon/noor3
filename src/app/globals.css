@@ -33,8 +33,8 @@
   --color-emergency-border: #2a313a;
   --color-grid-line: rgba(17, 21, 24, 0.045);
 
-  --font-fa: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  --font-fa-quote: "Noto Naskh Arabic", "IBM Plex Sans Arabic", Georgia, serif;
+  --font-fa: "IRANSansX", "IRANSansXFaNum", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-fa-quote: "IRANSansX", "Noto Naskh Arabic", "IBM Plex Sans Arabic", Georgia, serif;
   --font-en: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
