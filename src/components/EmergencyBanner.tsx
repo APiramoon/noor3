@@ -15,7 +15,7 @@ export function EmergencyBanner({ dict }: EmergencyBannerProps) {
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <div className="border-accent/50 bg-accent/15 text-accent mb-4 inline-flex items-center gap-2 border px-3 py-1 text-[11px] font-semibold tracking-wider uppercase">
+            <div className="mb-4 inline-flex items-center gap-2 border border-[var(--color-emergency-accent)]/50 bg-[var(--color-emergency-accent)]/15 px-3 py-1 text-[11px] font-semibold tracking-wider text-[var(--color-emergency-accent)] uppercase">
               <AlertTriangle className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               <span>{dict.emergency.eyebrow}</span>
             </div>
@@ -35,7 +35,7 @@ export function EmergencyBanner({ dict }: EmergencyBannerProps) {
                 </div>
                 <a
                   href={`tel:${brandConfig.contact.emergencyPhone.replace(/\s+/g, "")}`}
-                  className="font-mono-tech text-accent mt-1 inline-flex items-center gap-2 text-sm font-semibold hover:underline"
+                  className="font-mono-tech mt-1 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-emergency-accent)] hover:underline"
                   dir="ltr"
                 >
                   <PhoneCall className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -62,7 +62,7 @@ export function EmergencyBanner({ dict }: EmergencyBannerProps) {
               </a>
               <a
                 href="#contact"
-                className="hover:border-accent hover:text-accent inline-flex h-10 items-center gap-1.5 border border-[var(--color-emergency-border)] px-4 text-xs font-medium text-[var(--color-emergency-ink)] transition-colors"
+                className="inline-flex h-10 items-center gap-1.5 border border-[var(--color-emergency-border)] px-4 text-xs font-medium text-[var(--color-emergency-ink)] transition-colors hover:border-[var(--color-emergency-accent)] hover:text-[var(--color-emergency-accent)]"
               >
                 <span>{dict.emergency.secondaryCta}</span>
                 <ArrowUpRight
